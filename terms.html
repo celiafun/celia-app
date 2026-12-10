@@ -21,11 +21,11 @@ h2{font-size:19px;margin-top:28px}
 <p>The tool must be used in accordance with TikTok's Terms of Service, Community Guidelines, and applicable laws.</p>
 
 <h2>3. YouTube API Services</h2>
-<p>CeliaFun Publisher uses YouTube API Services. It uses the YouTube Data API to upload approved videos to the owner's own YouTube channel, @celiafun. A read-only YouTube Analytics API integration, used to read that channel's own aggregate performance statistics, is being enabled at the time of writing and is not yet in use.</p>
+<p>CeliaFun Publisher uses YouTube API Services. It uses the YouTube Data API to upload approved videos to the owner's own YouTube channel, @celiafun, and to confirm that channel's identity before each upload so nothing is posted to any other channel. A separate read-only YouTube Analytics API authorization is used to read that same channel's aggregate performance statistics.</p>
 <p>By using CeliaFun Publisher, you are agreeing to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Use of YouTube API Services is also subject to the <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service">YouTube API Services Terms of Service</a> and to the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
 
 <h2>4. YouTube uploads and owner control</h2>
-<p>Only videos the owner has reviewed and approved are uploaded, one at a time. The tool does not alter a video's title, description, tags or visibility after the owner has approved them. Uploads use the minimum scope required, which permits uploading only; reading the channel's own statistics, once that integration is enabled, uses a separate read-only credential.</p>
+<p>Only videos the owner has reviewed and approved are uploaded, one at a time. The tool does not alter a video's title, description, tags or visibility after the owner has approved them. The publishing authorization carries the minimum scopes needed: uploading, plus read access used only to confirm the channel's identity before an upload. Reading the channel's own statistics uses a separate read-only credential.</p>
 <p>Videos are uploaded as private, unlisted or public according to the owner's choice, and the owner can change or delete any video at any time in YouTube Studio. Uploads containing realistic synthetic or altered media are marked with YouTube's altered or synthetic content disclosure.</p>
 
 <h2>5. Revoking YouTube access</h2>
