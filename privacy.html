@@ -35,16 +35,16 @@ h2{font-size:19px;margin-top:28px}
 <p>The account owner can revoke application access through TikTok settings and request deletion of stored application data using the contact address below.</p>
 
 <h2>YouTube API Services</h2>
-<p>CeliaFun Publisher uses YouTube API Services. It uses the YouTube Data API to upload videos to the owner's own YouTube channel. A read-only YouTube Analytics API integration is being enabled at the time of writing and is not yet in use; once it is enabled it will read aggregate performance statistics for that same channel only. The tool does not access any other channel or any other user's YouTube data.</p>
+<p>CeliaFun Publisher uses YouTube API Services. It uses the YouTube Data API to upload videos to the owner's own YouTube channel, @celiafun, and to read that channel's identity before each upload so a video cannot be posted to any other channel. It also uses the YouTube Analytics API, under a separate read-only authorization, to read aggregate performance statistics for that same channel only. The tool does not access any other channel or any other user's YouTube data.</p>
 <p>CeliaFun Publisher's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <p>By using CeliaFun Publisher, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of data is described in the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>, and YouTube API Services are governed by the <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service">YouTube API Services Terms of Service</a>.</p>
 
 <h2>YouTube data accessed, stored and used</h2>
 <ul>
-<li>YouTube OAuth 2.0 authorization tokens for the owner's own channel, stored encrypted and used only to perform uploads the owner has approved.</li>
+<li>YouTube OAuth 2.0 authorization tokens for the owner's own channel, stored encrypted and used only to perform uploads the owner has approved. The publishing authorization carries the youtube.upload scope for uploads and the youtube.readonly scope, which is used only to confirm the channel's identity before an upload. A separate read-only authorization carries the youtube.readonly and yt-analytics.readonly scopes and is used only for statistics.</li>
 <li>The video files, titles, descriptions, tags and thumbnails supplied by the owner for upload.</li>
 <li>The video ID and channel ID returned by YouTube after an upload, stored in a publishing log so the same video is never uploaded twice.</li>
-<li>Aggregate statistics and reports for the owner's own channel, once the read-only Analytics integration is enabled, read with a read-only credential and used only to report performance back to the owner.</li>
+<li>Aggregate statistics and reports for the owner's own channel, read with the read-only Analytics authorization and used only to report performance back to the owner: views, watch time, average view duration and average view percentage, audience retention, and subscriber gains and losses.</li>
 </ul>
 <p>This data is stored in the owner's own Google account (Google Drive and Google Sheets) and in a password vault, and is processed by automation services acting solely on the owner's behalf, including Instinct. It is not sold, not shared with advertisers, not used to serve advertising, not used for profiling, and not used to train machine learning models.</p>
 <p>CeliaFun Publisher never requests, collects or stores YouTube or Google account login credentials. This site sets no cookies and uses no third-party advertising or analytics.</p>
@@ -53,7 +53,7 @@ h2{font-size:19px;margin-top:28px}
 <p>The owner can revoke CeliaFun Publisher's access to their Google Account at any time from the Google security settings page: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>, or by asking the tool to revoke its own access.</p>
 <p>What is deleted, and when:</p>
 <ul>
-<li>The stored YouTube authorization token is deleted immediately when the tool performs the revocation itself, and as soon as the tool finds the authorization no longer valid otherwise. A revoked authorization is detected the next time the tool uses it, and at the latest by a monthly authorization check.</li>
+<li>The stored YouTube authorization token is deleted immediately when the tool performs the revocation itself, and as soon as the tool finds the authorization no longer valid otherwise. A revoked authorization is detected the next time the tool uses it, and at the latest by a weekly authorization check.</li>
 <li>Every other piece of YouTube data the tool holds is deleted within 7 days when the revocation is made through the tool, and within 30 days when it is made through the Google page. This covers the local publishing ledger, which holds video and channel IDs and file fingerprints; cached YouTube statistics files; and the video and channel identifiers recorded in the publishing log kept in the owner's Google Sheet.</li>
 <li>Deleting the publishing log rows also removes the tool's record of what it has already published, so those videos can no longer be protected against a duplicate upload. The log is a working record, not an archive.</li>
 </ul>
